@@ -13,11 +13,6 @@ A feature-rich e-commerce website built with the React.js framework.
 
 ## Run Locally
 
-### Setting up .env
-
-⚠️ READ THIS ⚠️
-> In a Create React App project, the .env file should be in the root directory of your project, not in the src folder.
-
 ### Clone the project:
 
 ```bash
@@ -36,7 +31,13 @@ Install dependencies:
 npm install
 ```
 
-Start the server:
+Create the `.env` file in the project root (not in `src`) and set `VITE_API_KEY` to your key:
+
+```bash
+cp .env.example .env
+```
+
+Start the server and open [http://localhost:3100](http://localhost:3100):
 
 ```bash
 npm start
@@ -46,7 +47,10 @@ npm start
 
 - Docker
 - Docker-Compose
-- Postman 
+- Postman
+- Node.js 24 and Yarn 1 (to build the frontend)
+
+Clone the repositories next to each other: go back to the parent folder before each `git clone`.
 
 ## Backend Setup
 
@@ -57,7 +61,7 @@ npm start
    cd fk-backend
    ```
 
-2. Start the backend server with Docker Compose:
+2. Create a `.env` file from `.env.example` and fill in its values. Then start the backend server with Docker Compose:
 
    ```bash
    docker-compose up -d
@@ -127,15 +131,18 @@ npm start
 2. Create a `.env` file with the backend endpoint:
 
    ```env
-   VITE_SERVER_ENDPOINT=http://0.0.0.0:3002
+   VITE_SERVER_ENDPOINT=http://localhost:3002
+   VITE_GOOGLE_AUTH_CLIENT_ID=test-placeholder
    ```
 
-3. Build the frontend (Node.js 24 and Yarn 1). The image packages the `dist` folder and does not build it, so run this before `docker build` and again after every code or `.env` change:
+3. Build the frontend. The image packages the `dist` folder and does not build it, so run this before `docker build` and again after every code or `.env` change:
 
    ```bash
    yarn install --frozen-lockfile
    NODE_OPTIONS=--max-old-space-size=4096 yarn build
    ```
+
+   On Windows, set the variable before `yarn build`: `$env:NODE_OPTIONS="--max-old-space-size=4096"` in PowerShell, `set "NODE_OPTIONS=--max-old-space-size=4096"` in cmd.
 
 4. Build and run the Docker container for the frontend:
 
@@ -157,16 +164,16 @@ npm start
    cd ecommerce-client-sdk-example
    ```
 
-2. Update the keys and URLs in the `.env` file:
+2. Create a `.env` file from `.env.example` and set your key:
 
    ```env
-   REACT_APP_BASE_URL=http://0.0.0.0:3002
-   REACT_APP_API_KEY='your Key'
+   VITE_SDK_URL=http://localhost:3002
+   VITE_API_KEY=your_api_key
    ```
 
 3. Build and run the Docker container for the SDK:
 
    ```bash
    docker build -t ecommerce-sdk .
-   docker run -p 3000:3000 ecommerce-sdk
+   docker run -p 3100:3100 ecommerce-sdk
    ```
