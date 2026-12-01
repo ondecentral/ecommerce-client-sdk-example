@@ -22,6 +22,7 @@
     "vite": "^8.0.16"
   },
   "scripts": {
+    "start": "npm run dev",
     "dev": "vite --port 3100 --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --port 3100"
