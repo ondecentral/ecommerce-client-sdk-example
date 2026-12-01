@@ -124,20 +124,27 @@ npm start
    cd adAttr-frontend
    ```
 
-2. Update the `.env` file with the backend endpoint:
+2. Create a `.env` file with the backend endpoint:
 
    ```env
    VITE_SERVER_ENDPOINT=http://0.0.0.0:3002
    ```
 
-3. Build and run the Docker container for the frontend:
+3. Build the frontend (Node.js 24 and Yarn 1). The image packages the `dist` folder and does not build it, so run this before `docker build` and again after every code or `.env` change:
 
    ```bash
-   docker build -t adAttr-frontend .
-   docker run -p 8000:8000 adAttr-frontend
+   yarn install --frozen-lockfile
+   NODE_OPTIONS=--max-old-space-size=4096 yarn build
    ```
 
-4. Open [http://localhost:8000](http://localhost:8000) to view the application and log in with:
+4. Build and run the Docker container for the frontend:
+
+   ```bash
+   docker build -t adattr-frontend .
+   docker run -p 8000:8000 adattr-frontend
+   ```
+
+5. Open [http://localhost:8000](http://localhost:8000) to view the application and log in with:
    - **Email:** `test@gmail.com`
    - **Password:** `Test1234`
 
